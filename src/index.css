@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --void-black: #000000;
+    --starlight-white: #F5F5F5;
+    --hal-red: #FF0000;
+    --orbital-blue: #1565C0;
+    --station-grey: #B0BEC5;
+    --vacuum: #0A0A0A;
+    --panel: #111111;
+    --hairline: rgba(176, 190, 197, 0.2);
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--void-black);
+    color: var(--starlight-white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+  }
+
+  /* Video treatment */
+  video {
+    filter: contrast(1.25) saturate(0.7);
+  }
+
+  /* Selection */
+  ::selection {
+    background: var(--hal-red);
+    color: var(--starlight-white);
+  }
+
+  /* Focus states */
+  *:focus-visible {
+    outline: 1px solid var(--starlight-white);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Airlock CTA button */
+  .airlock-circle {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--starlight-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+
+  .airlock-circle:hover {
+    border-color: var(--hal-red);
+  }
+
+  .airlock-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--hal-red);
+    border-radius: 50%;
+    transform: scale(0);
+    transform-origin: center;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .airlock-circle:hover .airlock-fill {
+    transform: scale(1);
+  }
+
+  .airlock-circle:not(:hover) .airlock-fill {
+    transition: transform 0.6s ease-out;
+  }
+
+  .airlock-chevron {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* CRT digit flash */
+  .digit-group {
+    transition: opacity 0.15s ease;
+  }
+
+  .digit-flash {
+    opacity: 0.7;
+  }
+
+  /* Telemetry scan bar */
+  @keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(500%); }
+  }
+
+  .scan-bar-animated {
+    animation: scan 8s linear infinite;
+  }
+
+  @keyframes pulse-opacity {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  .scan-pulse {
+    animation: pulse-opacity 2s ease infinite alternate;
+  }
+
+  @keyframes fuel-deplete {
+    0% { width: 100%; }
+    100% { width: 60%; }
+  }
+
+  .fuel-deplete {
+    animation: fuel-deplete 60s linear infinite;
+  }
+
+  /* Splitting character styling */
+  .splitting .char {
+    display: inline-block;
+  }
+
+  .splitting .whitespace {
+    width: 0.3em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .text-starlight {
+    color: var(--starlight-white);
+  }
+
+  .text-station-grey {
+    color: var(--station-grey);
+  }
+
+  .text-hal-red {
+    color: var(--hal-red);
+  }
+
+  .bg-void {
+    background-color: var(--void-black);
+  }
+
+  .bg-vacuum {
+    background-color: var(--vacuum);
+  }
+
+  .bg-panel {
+    background-color: var(--panel);
+  }
+
+  .border-hairline {
+    border-color: var(--hairline);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
